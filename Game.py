@@ -1,4 +1,5 @@
 import random
+import time
 
 m = chr(0x1f6b6) #🚶‍➡️
 s = chr(0x1f6a7) #🚧
@@ -11,13 +12,18 @@ pm = f"  |{m}|  "
 pl = f"{m}|  |  "
 pr = f"  |  |{m}"
 position = pm
-chance = 3
+chance = 1
+start = time.time()
 
 while chance > 0 :
     problem = random.choice(Obstacles)
     print(problem)
     print(position)
     move = int(input("Your move: "))
+    if time.time() - start >= 120:
+        print("\n⏰ Time's Up!")
+        print("Your score is",score)
+        break
 
     if position == pm :
           match move :
@@ -52,7 +58,7 @@ while chance > 0 :
     caution = problem.find(s)
 
     if man == caution :
-          print("Oops! you lose...")
+          print("\nOops! you lose...")
           chance -=1
     else :
           score += 1
